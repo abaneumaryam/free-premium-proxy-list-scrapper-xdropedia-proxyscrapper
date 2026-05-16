@@ -6,7 +6,7 @@
   <img src="https://img.shields.io/badge/-%F0%9F%9B%B8%20Proxy%20Scraper-f8fafc?style=for-the-badge&labelColor=f1f5f9&color=16a34a" alt="Proxy Scraper">
 </picture>
 
-# 🛸 Proxy Scraper
+# 🛸 XDROPEDIA Proxy Scraper
 
 **A production-grade, multi-source free proxy scraper with a public proxy list web UI and REST API.**
 
