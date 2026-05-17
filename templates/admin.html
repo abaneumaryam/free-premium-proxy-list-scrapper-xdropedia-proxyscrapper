@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin — XDROPEDIA Proxy Scraper</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Outfit:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#050508;--surface:#0d0d14;--surface2:#14141f;--surface3:#1a1a28;
+  --border:#1e1e2e;--border2:#2a2a3e;
+  --accent:#4ade80;--accent2:#22d3ee;--purple:#a78bfa;--yellow:#fbbf24;--orange:#f97316;--red:#f87171;
+  --text:#e2e2f0;--text2:#9898b8;--text3:#6666a0;
+  --mono:'DM Mono',monospace;--sans:'Outfit',sans-serif;--radius:10px;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{background:var(--bg);color:var(--text);font-family:var(--sans);min-height:100vh;}
+
+.nav{
+  background:rgba(5,5,8,.95);border-bottom:1px solid var(--border);
+  padding:0 24px;display:flex;align-items:center;justify-content:space-between;height:52px;
+  position:sticky;top:0;z-index:100;
+}
+.nav-logo{font-size:15px;font-weight:800;color:#fff;}
+.nav-logo span{color:var(--accent);}
+.nav-right{display:flex;gap:10px;align-items:center;}
+.nav-right a{font-size:12px;color:var(--text2);font-weight:600;padding:5px 10px;border-radius:6px;transition:.15s;}
+.nav-right a:hover{color:#fff;background:var(--surface2);}
+
+.main{max-width:1100px;margin:0 auto;padding:24px 16px;}
+
+/* AUTH GATE */
+.auth-gate{
+  max-width:440px;margin:80px auto;background:var(--surface);border:1px solid var(--border);
+  border-radius:14px;padding:32px;text-align:center;
+}
+.auth-gate h2{font-size:20px;font-weight:800;margin-bottom:8px;}
+.auth-gate p{font-size:13px;color:var(--text2);margin-bottom:20px;}
+.auth-gate input{
+  width:100%;padding:11px 14px;background:var(--surface2);border:1px solid var(--border2);
+  color:var(--text);font-family:var(--mono);font-size:14px;border-radius:8px;margin-bottom:12px;outline:none;
+}
+.auth-gate input:focus{border-color:rgba(74,222,128,.4);}
+.btn{
+  display:inline-flex;align-items:center;gap:6px;padding:9px 18px;border-radius:7px;
+  font-size:13px;font-weight:700;font-family:var(--sans);border:1px solid;cursor:pointer;transition:all .15s;
+}
+.btn-primary{background:rgba(74,222,128,.12);border-color:rgba(74,222,128,.35);color:var(--accent);}
+.btn-primary:hover{background:rgba(74,222,128,.22);}
+.btn-danger{background:rgba(248,113,113,.1);border-color:rgba(248,113,113,.35);color:var(--red);}
+.btn-danger:hover{background:rgba(248,113,113,.2);}
+.btn-ghost{background:var(--surface2);border-color:var(--border2);color:var(--text2);}
+.btn-ghost:hover{border-color:rgba(255,255,255,.2);color:#fff;}
+.btn-full{width:100%;justify-content:center;}
+.error-msg{background:rgba(248,113,113,.1);border:1px solid rgba(248,113,113,.2);border-radius:7px;padding:10px 14px;font-size:13px;color:var(--red);margin-top:8px;display:none;}
+
+/* DASHBOARD */
+.dashboard{display:none;}
+.page-header{margin-bottom:24px;}
+.page-header h1{font-size:22px;font-weight:800;}
+.page-header p{font-size:13px;color:var(--text2);margin-top:4px;}
+
+/* STATS GRID */
+.stats-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px;margin-bottom:24px;}
+.stat-card{
+  background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:16px;
+  transition:border-color .15s;
+}
+.stat-card:hover{border-color:var(--border2);}
+.stat-card .val{font-size:26px;font-weight:800;font-family:var(--mono);color:#fff;margin-bottom:4px;}
+.stat-card .lbl{font-size:11px;color:var(--text3);font-weight:700;text-transform:uppercase;letter-spacing:.08em;}
+.stat-card .sub{font-size:11.5px;color:var(--text2);margin-top:4px;}
+
+/* CARD */
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);margin-bottom:16px;}
+.card-header{padding:14px 18px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;}
+.card-header h3{font-size:14px;font-weight:700;color:var(--text2);text-transform:uppercase;letter-spacing:.07em;}
+.card-body{padding:18px;}
+
+/* TYPE BREAKDOWN */
+.type-bars{display:flex;flex-direction:column;gap:10px;}
+.type-bar-row{display:flex;align-items:center;gap:10px;}
+.type-bar-label{width:60px;font-size:12px;font-family:var(--mono);font-weight:700;color:var(--text2);}
+.type-bar-track{flex:1;height:6px;background:var(--surface2);border-radius:3px;overflow:hidden;}
+.type-bar-fill{height:100%;border-radius:3px;transition:width .4s;}
+.type-bar-count{font-size:12px;font-family:var(--mono);color:var(--text2);min-width:48px;text-align:right;}
+
+/* CONTROLS */
+.controls-row{display:flex;gap:10px;flex-wrap:wrap;}
+
+/* LOG */
+.log-box{
+  background:var(--surface2);border:1px solid var(--border);border-radius:8px;
+  padding:14px;font-family:var(--mono);font-size:12px;color:var(--text2);
+  max-height:240px;overflow-y:auto;line-height:1.7;
+}
+.log-entry{display:flex;gap:10px;}
+.log-time{color:var(--text3);flex-shrink:0;}
+.log-ok{color:var(--accent);}
+.log-warn{color:var(--yellow);}
+.log-err{color:var(--red);}
+.log-info{color:var(--accent2);}
+
+/* SOURCE LIST */
+.source-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:8px;}
+.source-chip{
+  background:var(--surface2);border:1px solid var(--border);border-radius:7px;
+  padding:8px 12px;font-size:12px;font-weight:600;color:var(--text2);
+  display:flex;align-items:center;gap:8px;
+}
+.source-chip .dot{width:6px;height:6px;border-radius:50%;background:var(--text3);flex-shrink:0;}
+.source-chip.github .dot{background:var(--accent2);}
+.source-chip.web .dot{background:var(--purple);}
+
+.badge{display:inline-flex;align-items:center;padding:2px 7px;border-radius:5px;font-size:10.5px;font-weight:800;font-family:var(--mono);letter-spacing:.05em;text-transform:uppercase;}
+.badge-green{background:rgba(74,222,128,.1);border:1px solid rgba(74,222,128,.25);color:#4ade80;}
+.badge-blue{background:rgba(34,211,238,.1);border:1px solid rgba(34,211,238,.25);color:#22d3ee;}
+.badge-purple{background:rgba(167,139,250,.1);border:1px solid rgba(167,139,250,.25);color:#a78bfa;}
+.badge-yellow{background:rgba(251,191,36,.1);border:1px solid rgba(251,191,36,.25);color:#fbbf24;}
+.badge-red{background:rgba(248,113,113,.1);border:1px solid rgba(248,113,113,.25);color:#f87171;}
+
+.refresh-status{
+  padding:10px 16px;border-radius:7px;font-size:13px;font-weight:600;
+  background:rgba(74,222,128,.08);border:1px solid rgba(74,222,128,.2);color:var(--accent);
+  display:none;margin-top:12px;
+}
+
+/* PROXY SAMPLE TABLE */
+.sample-table{width:100%;border-collapse:collapse;}
+.sample-table th{padding:8px 12px;text-align:left;font-size:11px;color:var(--text3);font-weight:700;text-transform:uppercase;letter-spacing:.08em;border-bottom:1px solid var(--border);}
+.sample-table td{padding:7px 12px;font-size:12.5px;border-bottom:1px solid rgba(255,255,255,.03);font-family:var(--mono);}
+.sample-table tr:last-child td{border-bottom:none;}
+.sample-table tr:hover td{background:rgba(255,255,255,.02);}
+</style>
+</head>
+<body>
+<nav class="nav">
+  <div class="nav-logo">{{ site_name }}<span> Admin</span></div>
+  <div class="nav-right">
+    <a href="/">← Public List</a>
+    <a href="/api/proxy-list" target="_blank">API</a>
+  </div>
+</nav>
+
+<div class="main">
+
+  <!-- AUTH GATE -->
+  <div class="auth-gate" id="authGate">
+    <div style="font-size:32px;margin-bottom:12px;">🔐</div>
+    <h2>Admin Access</h2>
+    <p>Enter your <code>ADMIN_TOKEN</code> to access the dashboard.</p>
+    <input type="password" id="tokenInput" placeholder="Enter admin token..." onkeydown="if(event.key==='Enter')doLogin()">
+    <button class="btn btn-primary btn-full" onclick="doLogin()">Sign In</button>
+    <div class="error-msg" id="authError">Invalid token. Set ADMIN_TOKEN environment variable.</div>
+  </div>
+
+  <!-- DASHBOARD (hidden until auth) -->
+  <div class="dashboard" id="dashboard">
+    <div class="page-header">
+      <h1>🛰️ XDROPEDIA Proxy Scraper — Admin</h1>
+      <p>Monitor the proxy pool, trigger manual refreshes, and inspect sources. &nbsp;·&nbsp; <a href="https://github.com/abaneumaryam/xdropedia-free-premium-proxy-scraper" target="_blank" style="color:var(--text2)">GitHub ↗</a></p>
+    </div>
+
+    <!-- STATS GRID -->
+    <div class="stats-grid" id="statsGrid">
+      <div class="stat-card"><div class="val" id="sAlive">—</div><div class="lbl">Alive Proxies</div></div>
+      <div class="stat-card"><div class="val" id="sDead">—</div><div class="lbl">Dead / Blacklisted</div></div>
+      <div class="stat-card"><div class="val" id="sTotal">—</div><div class="lbl">Total in DB</div></div>
+      <div class="stat-card"><div class="val" id="sAvgLat">—</div><div class="lbl">Avg Latency</div><div class="sub" id="sLastRef"></div></div>
+    </div>
+
+    <!-- CONTROLS -->
+    <div class="card">
+      <div class="card-header"><h3>⚡ Proxy Refresh</h3><span id="refreshBadge"></span></div>
+      <div class="card-body">
+        <p style="font-size:13px;color:var(--text2);margin-bottom:14px;">
+          Trigger a full refresh: fetch all 37 sources (12 GitHub + 25 web), test every proxy concurrently, and update the pool. This runs in a background thread.
+        </p>
+        <div class="controls-row">
+          <button class="btn btn-primary" onclick="doRefresh(false)">🔄 Refresh Now</button>
+          <button class="btn btn-danger" onclick="doRefresh(true)">⚠️ Force Refresh (clear DB first)</button>
+          <button class="btn btn-ghost" onclick="loadStatus()">↻ Reload Status</button>
+        </div>
+        <div class="refresh-status" id="refreshStatus"></div>
+      </div>
+    </div>
+
+    <!-- BY TYPE + SAMPLE -->
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px;" id="midGrid">
+      <div class="card">
+        <div class="card-header"><h3>📊 Breakdown by Protocol</h3></div>
+        <div class="card-body">
+          <div class="type-bars" id="typeBars">
+            <p style="color:var(--text3);font-size:13px;">Loading...</p>
+          </div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-header"><h3>🔍 Pool Health</h3></div>
+        <div class="card-body">
+          <div id="healthDetails" style="font-size:13px;color:var(--text2);line-height:2;font-family:var(--mono);">Loading...</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SAMPLE PROXIES -->
+    <div class="card">
+      <div class="card-header"><h3>🏆 Top 10 Proxies (by latency)</h3></div>
+      <div style="overflow-x:auto;">
+        <table class="sample-table">
+          <thead>
+            <tr><th>#</th><th>IP</th><th>Port</th><th>Type</th><th>Latency</th><th>Country</th><th>Score</th></tr>
+          </thead>
+          <tbody id="sampleBody"><tr><td colspan="7" style="padding:24px;text-align:center;color:var(--text3);">Loading...</td></tr></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- SOURCES -->
+    <div class="card">
+      <div class="card-header"><h3>📡 Scraping Sources</h3><span id="sourceBadge"></span></div>
+      <div class="card-body">
+        <p style="font-size:13px;color:var(--text2);margin-bottom:14px;">All sources scraped on every refresh cycle.</p>
+        <div class="source-grid" id="sourceGrid"><p style="color:var(--text3);font-size:13px;">Loading...</p></div>
+      </div>
+    </div>
+
+    <!-- LOG -->
+    <div class="card">
+      <div class="card-header"><h3>📋 Activity Log</h3></div>
+      <div class="card-body">
+        <div class="log-box" id="logBox">
+          <div class="log-entry"><span class="log-time">—</span><span class="log-info">Dashboard loaded. Click "Refresh Now" to start a proxy refresh cycle.</span></div>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /dashboard -->
+</div><!-- /main -->
+
+<script>
+let _token = "";
+
+function doLogin(){
+  const t=document.getElementById("tokenInput").value.trim();
+  if(!t)return;
+  _token=t;
+  // Test token
+  fetch("/api/admin/proxy-status",{headers:{"Authorization":"Bearer "+t}})
+    .then(r=>{
+      if(r.status===401)throw new Error("Unauthorized");
+      return r.json();
+    })
+    .then(()=>{
+      document.getElementById("authGate").style.display="none";
+      document.getElementById("dashboard").style.display="block";
+      loadStatus();
+      loadSources();
+    })
+    .catch(()=>{
+      document.getElementById("authError").style.display="block";
+      _token="";
+    });
+}
+
+function log(msg,cls="log-info"){
+  const box=document.getElementById("logBox");
+  const time=new Date().toLocaleTimeString();
+  const el=document.createElement("div");
+  el.className="log-entry";
+  el.innerHTML=`<span class="log-time">${time}</span><span class="${cls}">${msg}</span>`;
+  box.appendChild(el);
+  box.scrollTop=box.scrollHeight;
+}
+
+function authHeaders(){return{"Authorization":"Bearer "+_token};}
+
+const TYPE_COLORS={"http":"#22d3ee","https":"#4ade80","socks5":"#a78bfa","socks4":"#fbbf24"};
+
+function loadStatus(){
+  fetch("/api/admin/proxy-status?limit=10",{headers:authHeaders()})
+    .then(r=>r.json())
+    .then(data=>{
+      const s=data.status||{};
+      const db=data.db_stats||{};
+      document.getElementById("sAlive").textContent=(s.alive||0).toLocaleString();
+      document.getElementById("sDead").textContent=(s.dead||0).toLocaleString();
+      document.getElementById("sTotal").textContent=(db.total||0).toLocaleString();
+      document.getElementById("sAvgLat").textContent=s.avg_latency_ms?s.avg_latency_ms+"ms":"—";
+      if(s.last_refresh_min_ago!==null)
+        document.getElementById("sLastRef").textContent=`${s.last_refresh_min_ago} min ago`;
+
+      // Type bars
+      const bt=s.by_type||db.by_type||{};
+      const maxVal=Math.max(1,...Object.values(bt));
+      document.getElementById("typeBars").innerHTML=
+        Object.entries(bt).sort((a,b)=>b[1]-a[1]).map(([t,c])=>
+          `<div class="type-bar-row">
+            <div class="type-bar-label">${t.toUpperCase()}</div>
+            <div class="type-bar-track"><div class="type-bar-fill" style="width:${(c/maxVal*100).toFixed(1)}%;background:${TYPE_COLORS[t]||'#666'}"></div></div>
+            <div class="type-bar-count">${c.toLocaleString()}</div>
+          </div>`
+        ).join("");
+
+      // Health details
+      const pysocks=data.pysocks_ok?"✅ Available":"⚠️ Not installed (SOCKS proxies won't test)";
+      document.getElementById("healthDetails").innerHTML=
+        `PySocks: ${pysocks}<br>`+
+        `Blacklisted: ${s.blacklisted||0}<br>`+
+        `Auto-refresh: every 60 min<br>`+
+        `DB alive: ${db.alive||0} | dead: ${db.dead||0}`;
+
+      // Sample proxies
+      const sp=data.sample_proxies||[];
+      document.getElementById("sampleBody").innerHTML=sp.slice(0,10).map((p,i)=>{
+        const tc=TYPE_COLORS[(p.type||"http").toLowerCase()]||"#666";
+        return`<tr>
+          <td style="color:var(--text3)">${i+1}</td>
+          <td style="color:#fff">${p.ip}</td>
+          <td>${p.port}</td>
+          <td><span style="color:${tc};font-weight:800">${(p.type||"HTTP").toUpperCase()}</span></td>
+          <td>${p.latency_ms!=null?p.latency_ms+"ms":"—"}</td>
+          <td>${p.country||"—"}</td>
+          <td>${p.score!=null?p.score:"—"}</td>
+        </tr>`;
+      }).join("")||`<tr><td colspan="7" style="padding:24px;text-align:center;color:var(--text3)">No proxies in pool yet. Click "Refresh Now".</td></tr>`;
+
+      log(`Status loaded — ${s.alive||0} alive proxies`,"log-ok");
+    })
+    .catch(e=>log("Failed to load status: "+e,"log-err"));
+}
+
+function loadSources(){
+  fetch("/api/admin/sources",{headers:authHeaders()})
+    .then(r=>r.json())
+    .then(data=>{
+      document.getElementById("sourceBadge").innerHTML=
+        `<span class="badge badge-blue">${data.total} sources</span>`;
+      const gh=(data.github_sources||[]).map(s=>
+        `<div class="source-chip github"><span class="dot"></span>${s.name} <span style="color:var(--text3);font-size:10px">${s.type}</span></div>`
+      );
+      const web=(data.web_sources||[]).map(s=>
+        `<div class="source-chip web"><span class="dot"></span>${s.name}</div>`
+      );
+      document.getElementById("sourceGrid").innerHTML=
+        `<div style="grid-column:1/-1;font-size:11px;font-weight:700;color:var(--text3);text-transform:uppercase;letter-spacing:.08em;margin-bottom:4px;">🐙 GitHub (${gh.length})</div>`+
+        gh.join("")+
+        `<div style="grid-column:1/-1;font-size:11px;font-weight:700;color:var(--text3);text-transform:uppercase;letter-spacing:.08em;margin:10px 0 4px;">🌐 Web Scrapers (${web.length})</div>`+
+        web.join("");
+    })
+    .catch(e=>log("Failed to load sources: "+e,"log-err"));
+}
+
+function doRefresh(force){
+  const btn=document.querySelectorAll(".btn-primary, .btn-danger");
+  btn.forEach(b=>b.disabled=true);
+  const status=document.getElementById("refreshStatus");
+  status.style.display="block";
+  status.textContent=(force?"⚠️ Force clearing DB and starting refresh...":"🔄 Starting proxy refresh (37 sources, testing all proxies)...");
+  log(`Refresh triggered (force=${force}) — this takes 5–15 minutes.`,"log-info");
+
+  fetch(`/api/admin/proxy-refresh?force=${force}`,{method:"POST",headers:authHeaders()})
+    .then(r=>r.json())
+    .then(d=>{
+      status.textContent="✅ Refresh started in background! Pool will update over the next 5–15 minutes.";
+      log("Refresh started in background — check status in a few minutes.","log-ok");
+      btn.forEach(b=>b.disabled=false);
+      // Auto-reload status after 30s
+      setTimeout(loadStatus, 30000);
+    })
+    .catch(e=>{
+      status.textContent="❌ Failed to start refresh: "+e;
+      btn.forEach(b=>b.disabled=false);
+      log("Refresh failed: "+e,"log-err");
+    });
+}
+
+// Allow Enter key in token input
+document.getElementById("tokenInput").addEventListener("keydown",e=>{if(e.key==="Enter")doLogin();});
+</script>
+</body>
+</html>

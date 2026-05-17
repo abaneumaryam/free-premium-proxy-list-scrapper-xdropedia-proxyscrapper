@@ -1,0 +1,16 @@
+# ── Core HTTP ──────────────────────────────────────────────────────────────────
+requests>=2.31.0
+requests[socks]           # SOCKS4/SOCKS5 proxy support (via PySocks)
+PySocks>=1.7.1            # Required for SOCKS proxy testing
+
+# ── HTML Parsing (web scraping from 25 proxy sites) ───────────────────────────
+beautifulsoup4>=4.12.0
+lxml>=5.0.0               # Fast HTML/XML parser backend for BeautifulSoup
+
+# ── Web API (optional — only if you run the FastAPI server) ───────────────────
+fastapi>=0.111.0
+uvicorn[standard]>=0.29.0
+python-multipart>=0.0.9
+
+# ── Optional extras ───────────────────────────────────────────────────────────
+# httpx>=0.27.0           # Alternative async HTTP client
