@@ -67,6 +67,16 @@ The scraper fetches from **37 sources**, validates every IP, tests every proxy c
 
 ---
 
+
+## 📸 Screenshots
+
+### 🌐 Public Proxy List
+![XDROPEDIA Public Proxy List — HTTP HTTPS SOCKS4 SOCKS5](screenshots/proxy-list.jpg)
+
+### 🛡️ Admin Dashboard
+![XDROPEDIA Admin Dashboard](screenshots/admin-dashboard.jpg)
+
+---
 ## ✨ Features
 
 ### 🔍 Scraping Engine

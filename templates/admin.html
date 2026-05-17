@@ -32,16 +32,55 @@ body{background:var(--bg);color:var(--text);font-family:var(--sans);min-height:1
 
 /* AUTH GATE */
 .auth-gate{
-  max-width:440px;margin:80px auto;background:var(--surface);border:1px solid var(--border);
-  border-radius:14px;padding:32px;text-align:center;
+  max-width:420px;margin:72px auto 32px;
+  background:var(--surface);border:1px solid var(--border);
+  border-radius:16px;padding:36px 32px;text-align:center;
+  box-shadow:0 0 0 1px rgba(74,222,128,.06),0 24px 48px rgba(0,0,0,.4);
+  animation:fadeUp .3s ease;
 }
-.auth-gate h2{font-size:20px;font-weight:800;margin-bottom:8px;}
-.auth-gate p{font-size:13px;color:var(--text2);margin-bottom:20px;}
-.auth-gate input{
-  width:100%;padding:11px 14px;background:var(--surface2);border:1px solid var(--border2);
-  color:var(--text);font-family:var(--mono);font-size:14px;border-radius:8px;margin-bottom:12px;outline:none;
+@keyframes fadeUp{from{opacity:0;transform:translateY(12px);}to{opacity:1;transform:none;}}
+.auth-icon{font-size:36px;margin-bottom:14px;display:block;}
+.auth-gate h2{font-size:21px;font-weight:800;margin-bottom:6px;color:#fff;}
+.auth-gate>p{font-size:13px;color:var(--text2);margin-bottom:22px;}
+.auth-gate code{background:var(--surface2);padding:2px 6px;border-radius:4px;font-family:var(--mono);font-size:12px;color:var(--accent2);}
+
+/* Token input wrapper */
+.input-wrap{position:relative;margin-bottom:12px;}
+.input-wrap input{
+  width:100%;padding:12px 44px 12px 14px;
+  background:var(--surface2);border:1px solid var(--border2);
+  color:var(--text);font-family:var(--mono);font-size:13.5px;
+  border-radius:9px;outline:none;transition:border-color .15s,box-shadow .15s;
 }
-.auth-gate input:focus{border-color:rgba(74,222,128,.4);}
+.input-wrap input:focus{
+  border-color:rgba(74,222,128,.5);
+  box-shadow:0 0 0 3px rgba(74,222,128,.08);
+}
+.eye-btn{
+  position:absolute;right:10px;top:50%;transform:translateY(-50%);
+  background:none;border:none;cursor:pointer;font-size:16px;
+  color:var(--text3);padding:4px;transition:color .15s;line-height:1;
+}
+.eye-btn:hover{color:var(--text);}
+
+/* Remember me */
+.remember-row{
+  display:flex;align-items:center;gap:8px;margin-bottom:16px;
+  font-size:12.5px;color:var(--text2);cursor:pointer;justify-content:center;
+}
+.remember-row input[type=checkbox]{
+  accent-color:var(--accent);width:14px;height:14px;cursor:pointer;
+}
+
+/* Hint text */
+.hint-msg{font-size:11.5px;color:var(--text3);margin-top:14px;line-height:1.6;}
+
+/* Error */
+.error-msg{
+  background:rgba(248,113,113,.08);border:1px solid rgba(248,113,113,.2);
+  border-radius:8px;padding:10px 14px;font-size:12.5px;color:var(--red);
+  margin-top:10px;display:none;
+}
 .btn{
   display:inline-flex;align-items:center;gap:6px;padding:9px 18px;border-radius:7px;
   font-size:13px;font-weight:700;font-family:var(--sans);border:1px solid;cursor:pointer;transition:all .15s;
@@ -140,6 +179,7 @@ body{background:var(--bg);color:var(--text);font-family:var(--sans);min-height:1
   <div class="nav-right">
     <a href="/">← Public List</a>
     <a href="/api/proxy-list" target="_blank">API</a>
+    <button class="btn btn-ghost" id="logoutBtn" onclick="doLogout()" style="display:none;font-size:12px;padding:5px 12px;">Sign Out</button>
   </div>
 </nav>
 
@@ -147,12 +187,22 @@ body{background:var(--bg);color:var(--text);font-family:var(--sans);min-height:1
 
   <!-- AUTH GATE -->
   <div class="auth-gate" id="authGate">
-    <div style="font-size:32px;margin-bottom:12px;">🔐</div>
+    <div class="auth-icon">🔐</div>
     <h2>Admin Access</h2>
-    <p>Enter your <code>ADMIN_TOKEN</code> to access the dashboard.</p>
-    <input type="password" id="tokenInput" placeholder="Enter admin token..." onkeydown="if(event.key==='Enter')doLogin()">
-    <button class="btn btn-primary btn-full" onclick="doLogin()">Sign In</button>
-    <div class="error-msg" id="authError">Invalid token. Set ADMIN_TOKEN environment variable.</div>
+    <p>Enter your <code>ADMIN_TOKEN</code> to continue.</p>
+    <div class="input-wrap">
+      <input type="password" id="tokenInput" placeholder="Paste or type your admin token..." autocomplete="current-password" onkeydown="if(event.key==='Enter')doLogin()">
+      <button class="eye-btn" onclick="toggleEye()" id="eyeBtn" title="Show / hide token">👁</button>
+    </div>
+    <label class="remember-row">
+      <input type="checkbox" id="rememberMe" checked>
+      <span>Remember on this device</span>
+    </label>
+    <button class="btn btn-primary btn-full" id="loginBtn" onclick="doLogin()">
+      <span id="loginLabel">Sign In</span>
+    </button>
+    <div class="error-msg" id="authError">❌ Invalid token — check your <code>ADMIN_TOKEN</code> environment variable.</div>
+    <p class="hint-msg">Tip: set <code>ADMIN_TOKEN=yourtoken</code> in <code>.env</code> before starting the server.</p>
   </div>
 
   <!-- DASHBOARD (hidden until auth) -->
@@ -242,25 +292,66 @@ body{background:var(--bg);color:var(--text);font-family:var(--sans);min-height:1
 <script>
 let _token = "";
 
-function doLogin(){
-  const t=document.getElementById("tokenInput").value.trim();
-  if(!t)return;
-  _token=t;
-  // Test token
-  fetch("/api/admin/proxy-status",{headers:{"Authorization":"Bearer "+t}})
+// ── Remember me — restore token from localStorage on load ──────────────────
+(function(){
+  const saved = localStorage.getItem("xdp_admin_token");
+  if(saved){
+    document.getElementById("tokenInput").value = saved;
+    // Auto-login silently
+    setTimeout(()=>doLogin(true), 100);
+  }
+})();
+
+function toggleEye(){
+  const inp = document.getElementById("tokenInput");
+  const btn = document.getElementById("eyeBtn");
+  if(inp.type === "password"){
+    inp.type = "text";
+    btn.textContent = "🙈";
+  } else {
+    inp.type = "password";
+    btn.textContent = "👁";
+  }
+}
+
+function doLogin(silent=false){
+  const t = document.getElementById("tokenInput").value.trim();
+  if(!t) return;
+
+  // Loading state
+  const btn   = document.getElementById("loginBtn");
+  const label = document.getElementById("loginLabel");
+  btn.disabled = true;
+  label.textContent = "Signing in…";
+  document.getElementById("authError").style.display = "none";
+
+  _token = t;
+  fetch("/api/admin/proxy-status", {headers:{"Authorization":"Bearer "+t}})
     .then(r=>{
-      if(r.status===401)throw new Error("Unauthorized");
+      if(r.status===401) throw new Error("Unauthorized");
       return r.json();
     })
     .then(()=>{
-      document.getElementById("authGate").style.display="none";
-      document.getElementById("dashboard").style.display="block";
+      // Save token if "Remember me" checked
+      if(document.getElementById("rememberMe").checked){
+        localStorage.setItem("xdp_admin_token", t);
+      } else {
+        localStorage.removeItem("xdp_admin_token");
+      }
+      document.getElementById("authGate").style.display  = "none";
+      document.getElementById("dashboard").style.display = "block";
+      document.getElementById("logoutBtn").style.display = "inline-flex";
       loadStatus();
       loadSources();
     })
     .catch(()=>{
-      document.getElementById("authError").style.display="block";
-      _token="";
+      _token = "";
+      localStorage.removeItem("xdp_admin_token");
+      if(!silent){
+        document.getElementById("authError").style.display = "block";
+      }
+      btn.disabled = false;
+      label.textContent = "Sign In";
     });
 }
 
@@ -376,8 +467,20 @@ function doRefresh(force){
     });
 }
 
-// Allow Enter key in token input
+// Enter key support
 document.getElementById("tokenInput").addEventListener("keydown",e=>{if(e.key==="Enter")doLogin();});
+
+function doLogout(){
+  _token = "";
+  localStorage.removeItem("xdp_admin_token");
+  document.getElementById("dashboard").style.display = "none";
+  document.getElementById("authGate").style.display  = "block";
+  document.getElementById("logoutBtn").style.display = "none";
+  document.getElementById("loginBtn").disabled = false;
+  document.getElementById("loginLabel").textContent = "Sign In";
+  document.getElementById("tokenInput").value = "";
+  document.getElementById("authError").style.display = "none";
+}
 </script>
 </body>
 </html>
