@@ -4,15 +4,15 @@
 
 # XDROPEDIA Proxy Scraper
 
-**Production-grade free proxy scraper — 37 sources, auto-tested, public web UI & REST API.**
+**Production-grade free proxy scraper — 63 sources, auto-tested, public web UI & REST API.**
 
-Scrapes **50+ providers** (38 GitHub + 25 websites), tests every proxy concurrently across HTTP · HTTPS · SOCKS4 · SOCKS5, and serves a filterable public proxy list. Ready to fork, self-host, or embed in any Python project.
+Scrapes **63 sources** (38 GitHub + 25 websites), tests every proxy concurrently across HTTP · HTTPS · SOCKS4 · SOCKS5, and serves a filterable public proxy list. Ready to fork, self-host, or embed in any Python project.
 
 [![Python](https://img.shields.io/badge/Python-3.10%2B-3776ab?style=flat-square&logo=python&logoColor=white)](https://python.org)
 [![FastAPI](https://img.shields.io/badge/FastAPI-0.111-009688?style=flat-square&logo=fastapi&logoColor=white)](https://fastapi.tiangolo.com)
 [![License](https://img.shields.io/badge/License-MIT-4ade80?style=flat-square)](LICENSE)
 [![GitHub Repo](https://img.shields.io/badge/GitHub-abaneumaryam%2Fxdropedia--free--premium--proxy--scraper-181717?style=flat-square&logo=github)](https://github.com/abaneumaryam/xdropedia-free-premium-proxy-scraper)
-[![Sources](https://img.shields.io/badge/Sources-50%2B%20providers-a78bfa?style=flat-square)](#-proxy-sources)
+[![Sources](https://img.shields.io/badge/Sources-63%20providers-a78bfa?style=flat-square)](#-proxy-sources)
 [![Protocols](https://img.shields.io/badge/Protocols-HTTP%20·%20HTTPS%20·%20SOCKS4%20·%20SOCKS5-22d3ee?style=flat-square)](#-protocol-support)
 
 ---
@@ -61,7 +61,7 @@ Anyone can use it to:
 - 🌐 **Consume via REST API** — JSON and plain-text endpoints, no auth required
 - 🔌 **Embed in a scraper** — weighted rotation, failure tracking, SOCKS5 support
 
-The scraper fetches from **50+ sources**, validates every IP, tests every proxy concurrently, and stores the working pool in SQLite — surviving restarts with zero cold-start delay.
+The scraper fetches from **63 sources**, validates every IP, tests every proxy concurrently, and stores the working pool in SQLite — surviving restarts with zero cold-start delay.
 
 **GitHub:** [github.com/abaneumaryam/xdropedia-free-premium-proxy-scraper](https://github.com/abaneumaryam/xdropedia-free-premium-proxy-scraper)
 
@@ -80,7 +80,7 @@ The scraper fetches from **50+ sources**, validates every IP, tests every proxy 
 ## ✨ Features
 
 ### 🔍 Scraping Engine
-- **50+ proxy sources** — 38 GitHub repositories + 25 web-scraped sites
+- **63 proxy sources** — 38 GitHub repositories + 25 web-scraped sites
 - **Concurrent fetching** — all sources fetched in parallel with `ThreadPoolExecutor`
 - **Concurrent testing** — 50 workers test proxies simultaneously
 - **Smart deduplication** — proxies seen across multiple sources are tested only once
@@ -116,14 +116,14 @@ The scraper fetches from **50+ sources**, validates every IP, tests every proxy 
 - Token-protected panel at `/admin` — browser-side auth form, no token in URL
 - Live pool stats with per-protocol bar chart
 - One-click refresh and force-clear
-- All 37 sources listed
+- All 63 sources listed
 - Top 10 fastest proxies table
 
 ---
 
 ## 📡 Proxy Sources
 
-### 🐙 GitHub Sources (12)
+### 🐙 GitHub Sources (38)
 
 | Source | Protocols |
 |--------|-----------|
@@ -204,7 +204,7 @@ cp .env.example .env
 python app.py
 ```
 
-Open **http://localhost:8000**. On first run the scraper fetches all 37 sources in the background — takes 5–15 minutes. Subsequent starts are instant (loaded from `proxy_scraper.db`).
+Open **http://localhost:8000**. On first run the scraper fetches all 63 sources in the background — takes 5–15 minutes. Subsequent starts are instant (loaded from `proxy_scraper.db`).
 
 ### CLI Options
 
@@ -378,7 +378,7 @@ Open **http://localhost:8000/admin** → enter your `ADMIN_TOKEN`.
 - Per-protocol bar chart
 - Refresh + Force-clear buttons
 - Top 10 proxies table
-- All 37 sources listed
+- All 63 sources listed
 - Activity log
 
 ---
@@ -466,7 +466,7 @@ foreach ($data["proxies"] as $p) echo "{$p['ip']}:{$p['port']}\n";
 │                    XDROPEDIA Proxy Scraper                        │
 │                      proxy_manager.py                             │
 │  ┌──────────────┐  ┌───────────────────┐  ┌──────────────────┐  │
-│  │ GitHub (12)  │  │  Web Sites (25)   │  │  IP Validation   │  │
+│  │  GitHub (38) │  │  Web Sites (25)   │  │  IP Validation   │  │
 │  │ plain text   │  │  JSON/HTML/Text   │  │  + Dedup         │  │
 │  └──────┬───────┘  └────────┬──────────┘  └───────┬──────────┘  │
 │         └──────────────────┬┘                      │             │
