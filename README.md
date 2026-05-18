@@ -6,13 +6,13 @@
 
 **Production-grade free proxy scraper — 37 sources, auto-tested, public web UI & REST API.**
 
-Scrapes **37 providers** (12 GitHub + 25 websites), tests every proxy concurrently across HTTP · HTTPS · SOCKS4 · SOCKS5, and serves a filterable public proxy list. Ready to fork, self-host, or embed in any Python project.
+Scrapes **50+ providers** (38 GitHub + 25 websites), tests every proxy concurrently across HTTP · HTTPS · SOCKS4 · SOCKS5, and serves a filterable public proxy list. Ready to fork, self-host, or embed in any Python project.
 
 [![Python](https://img.shields.io/badge/Python-3.10%2B-3776ab?style=flat-square&logo=python&logoColor=white)](https://python.org)
 [![FastAPI](https://img.shields.io/badge/FastAPI-0.111-009688?style=flat-square&logo=fastapi&logoColor=white)](https://fastapi.tiangolo.com)
 [![License](https://img.shields.io/badge/License-MIT-4ade80?style=flat-square)](LICENSE)
 [![GitHub Repo](https://img.shields.io/badge/GitHub-abaneumaryam%2Fxdropedia--free--premium--proxy--scraper-181717?style=flat-square&logo=github)](https://github.com/abaneumaryam/xdropedia-free-premium-proxy-scraper)
-[![Sources](https://img.shields.io/badge/Sources-37%20providers-a78bfa?style=flat-square)](#-proxy-sources)
+[![Sources](https://img.shields.io/badge/Sources-50%2B%20providers-a78bfa?style=flat-square)](#-proxy-sources)
 [![Protocols](https://img.shields.io/badge/Protocols-HTTP%20·%20HTTPS%20·%20SOCKS4%20·%20SOCKS5-22d3ee?style=flat-square)](#-protocol-support)
 
 ---
@@ -61,7 +61,7 @@ Anyone can use it to:
 - 🌐 **Consume via REST API** — JSON and plain-text endpoints, no auth required
 - 🔌 **Embed in a scraper** — weighted rotation, failure tracking, SOCKS5 support
 
-The scraper fetches from **37 sources**, validates every IP, tests every proxy concurrently, and stores the working pool in SQLite — surviving restarts with zero cold-start delay.
+The scraper fetches from **50+ sources**, validates every IP, tests every proxy concurrently, and stores the working pool in SQLite — surviving restarts with zero cold-start delay.
 
 **GitHub:** [github.com/abaneumaryam/xdropedia-free-premium-proxy-scraper](https://github.com/abaneumaryam/xdropedia-free-premium-proxy-scraper)
 
@@ -80,7 +80,7 @@ The scraper fetches from **37 sources**, validates every IP, tests every proxy c
 ## ✨ Features
 
 ### 🔍 Scraping Engine
-- **37 proxy sources** — 12 GitHub repositories + 25 web-scraped sites
+- **50+ proxy sources** — 38 GitHub repositories + 25 web-scraped sites
 - **Concurrent fetching** — all sources fetched in parallel with `ThreadPoolExecutor`
 - **Concurrent testing** — 50 workers test proxies simultaneously
 - **Smart deduplication** — proxies seen across multiple sources are tested only once
@@ -90,11 +90,12 @@ The scraper fetches from **37 sources**, validates every IP, tests every proxy c
 - **Batch country lookup** — uses `ip-api.com/batch` (100 IPs per request) for country enrichment
 
 ### 🏆 Proxy Scoring & Quality Control
-- **Weighted scoring** — `win_rate × 100 - latency × 0.1`
+- **Improved scoring v2** — `win_rate × 100 - log10(latency) × 15 + confidence_bonus` (logarithmic penalty, fairer for high-latency reliable proxies)
 - **Per-protocol latency thresholds** — HTTP ≤ 2,000ms · HTTPS ≤ 3,000ms · SOCKS4/5 ≤ 5,000ms
 - **Failure tracking** — proxies with ≥ 3 consecutive failures are blacklisted
 - **Feedback API** — `mark_good()` / `mark_bad()` improve pool quality over time
-- **Balanced per-type pool** — up to 500 proxies per protocol type, equally weighted
+- **Balanced per-type pool** — up to 600 proxies per protocol type, equally weighted
+- **Recency-aware rotation** — proxies used in last 10s get 70% weight reduction, spreading load across the pool
 - **Full DB replace on refresh** — dead proxies are never retained across cycles
 
 ### 🌐 Web UI
@@ -128,10 +129,16 @@ The scraper fetches from **37 sources**, validates every IP, tests every proxy c
 |--------|-----------|
 | `TheSpeedX/PROXY-List` | HTTP, HTTPS, SOCKS4, SOCKS5 |
 | `monosans/proxy-list` | HTTP, HTTPS, SOCKS4, SOCKS5 |
-| `clarketm/proxy-list` | HTTP |
-| `proxifly/free-proxy-list` | HTTP |
-| `zloi-user/hideip.me` | HTTP |
+| `proxifly/free-proxy-list` | HTTP, SOCKS4, SOCKS5 |
+| `roosterkid/openproxylist` | HTTPS, SOCKS4, SOCKS5 |
+| `mmpx12/proxy-list` | HTTP, HTTPS, SOCKS4, SOCKS5 |
+| `ShiftyTR/Proxy-List` | HTTP, HTTPS, SOCKS4, SOCKS5 |
+| `ErcinDedeoglu/proxies` | HTTP, HTTPS, SOCKS4, SOCKS5 |
+| `zloi-user/hideip.me` | HTTP, HTTPS, SOCKS4, SOCKS5 |
+| `jetkai/proxy-list` | HTTP, HTTPS, SOCKS4, SOCKS5 |
+| `sunny9577/proxy-scraper` | HTTP, SOCKS5 |
 | `hookzof/socks5_list` | SOCKS5 |
+| `clarketm/proxy-list` | HTTP |
 
 ### 🌐 Web-Scraped Sources (25)
 

@@ -84,18 +84,56 @@ if not _BS_AVAILABLE:
 
 # ── GitHub proxy sources ──────────────────────────────────────────────────────
 GITHUB_SOURCES = [
-    {"url": "https://raw.githubusercontent.com/TheSpeedX/PROXY-List/master/http.txt",          "type": "http",  "name": "TheSpeedX/http"},
-    {"url": "https://raw.githubusercontent.com/monosans/proxy-list/main/proxies/http.txt",      "type": "http",  "name": "monosans/http"},
-    {"url": "https://raw.githubusercontent.com/clarketm/proxy-list/master/proxy-list-raw.txt",  "type": "http",  "name": "clarketm/http"},
-    {"url": "https://raw.githubusercontent.com/proxifly/free-proxy-list/main/proxies/protocols/http/data.txt", "type": "http", "name": "proxifly/http"},
-    {"url": "https://raw.githubusercontent.com/zloi-user/hideip.me/main/http.txt",              "type": "http",  "name": "zloi-user/http"},
+    # ── TheSpeedX — most comprehensive, updated hourly ────────────────────────
+    {"url": "https://raw.githubusercontent.com/TheSpeedX/PROXY-List/master/http.txt",           "type": "http",  "name": "TheSpeedX/http"},
     {"url": "https://raw.githubusercontent.com/TheSpeedX/PROXY-List/master/https.txt",          "type": "https", "name": "TheSpeedX/https"},
-    {"url": "https://raw.githubusercontent.com/monosans/proxy-list/main/proxies/https.txt",     "type": "https", "name": "monosans/https"},
-    {"url": "https://raw.githubusercontent.com/TheSpeedX/PROXY-List/master/socks5.txt",         "type": "socks5","name": "TheSpeedX/socks5"},
-    {"url": "https://raw.githubusercontent.com/monosans/proxy-list/main/proxies/socks5.txt",    "type": "socks5","name": "monosans/socks5"},
-    {"url": "https://raw.githubusercontent.com/hookzof/socks5_list/master/proxy.txt",           "type": "socks5","name": "hookzof/socks5"},
     {"url": "https://raw.githubusercontent.com/TheSpeedX/PROXY-List/master/socks4.txt",         "type": "socks4","name": "TheSpeedX/socks4"},
+    {"url": "https://raw.githubusercontent.com/TheSpeedX/PROXY-List/master/socks5.txt",         "type": "socks5","name": "TheSpeedX/socks5"},
+    # ── monosans — high quality, filtered list ────────────────────────────────
+    {"url": "https://raw.githubusercontent.com/monosans/proxy-list/main/proxies/http.txt",      "type": "http",  "name": "monosans/http"},
+    {"url": "https://raw.githubusercontent.com/monosans/proxy-list/main/proxies/https.txt",     "type": "https", "name": "monosans/https"},
     {"url": "https://raw.githubusercontent.com/monosans/proxy-list/main/proxies/socks4.txt",    "type": "socks4","name": "monosans/socks4"},
+    {"url": "https://raw.githubusercontent.com/monosans/proxy-list/main/proxies/socks5.txt",    "type": "socks5","name": "monosans/socks5"},
+    # ── proxifly — structured per-protocol ───────────────────────────────────
+    {"url": "https://raw.githubusercontent.com/proxifly/free-proxy-list/main/proxies/protocols/http/data.txt",   "type": "http",  "name": "proxifly/http"},
+    {"url": "https://raw.githubusercontent.com/proxifly/free-proxy-list/main/proxies/protocols/socks4/data.txt", "type": "socks4","name": "proxifly/socks4"},
+    {"url": "https://raw.githubusercontent.com/proxifly/free-proxy-list/main/proxies/protocols/socks5/data.txt", "type": "socks5","name": "proxifly/socks5"},
+    # ── roosterkid — open proxy list, updated daily ───────────────────────────
+    {"url": "https://raw.githubusercontent.com/roosterkid/openproxylist/main/HTTPS_RAW.txt",    "type": "https", "name": "roosterkid/https"},
+    {"url": "https://raw.githubusercontent.com/roosterkid/openproxylist/main/SOCKS5_RAW.txt",   "type": "socks5","name": "roosterkid/socks5"},
+    {"url": "https://raw.githubusercontent.com/roosterkid/openproxylist/main/SOCKS4_RAW.txt",   "type": "socks4","name": "roosterkid/socks4"},
+    # ── mmpx12 — active maintainer, good variety ─────────────────────────────
+    {"url": "https://raw.githubusercontent.com/mmpx12/proxy-list/master/http.txt",              "type": "http",  "name": "mmpx12/http"},
+    {"url": "https://raw.githubusercontent.com/mmpx12/proxy-list/master/https.txt",             "type": "https", "name": "mmpx12/https"},
+    {"url": "https://raw.githubusercontent.com/mmpx12/proxy-list/master/socks4.txt",            "type": "socks4","name": "mmpx12/socks4"},
+    {"url": "https://raw.githubusercontent.com/mmpx12/proxy-list/master/socks5.txt",            "type": "socks5","name": "mmpx12/socks5"},
+    # ── ShiftyTR — long-running active repo ──────────────────────────────────
+    {"url": "https://raw.githubusercontent.com/ShiftyTR/Proxy-List/master/http.txt",            "type": "http",  "name": "ShiftyTR/http"},
+    {"url": "https://raw.githubusercontent.com/ShiftyTR/Proxy-List/master/https.txt",           "type": "https", "name": "ShiftyTR/https"},
+    {"url": "https://raw.githubusercontent.com/ShiftyTR/Proxy-List/master/socks4.txt",          "type": "socks4","name": "ShiftyTR/socks4"},
+    {"url": "https://raw.githubusercontent.com/ShiftyTR/Proxy-List/master/socks5.txt",          "type": "socks5","name": "ShiftyTR/socks5"},
+    # ── ErcinDedeoglu — machine-verified list ────────────────────────────────
+    {"url": "https://raw.githubusercontent.com/ErcinDedeoglu/proxies/main/proxies/http.txt",    "type": "http",  "name": "ErcinDedeoglu/http"},
+    {"url": "https://raw.githubusercontent.com/ErcinDedeoglu/proxies/main/proxies/https.txt",   "type": "https", "name": "ErcinDedeoglu/https"},
+    {"url": "https://raw.githubusercontent.com/ErcinDedeoglu/proxies/main/proxies/socks4.txt",  "type": "socks4","name": "ErcinDedeoglu/socks4"},
+    {"url": "https://raw.githubusercontent.com/ErcinDedeoglu/proxies/main/proxies/socks5.txt",  "type": "socks5","name": "ErcinDedeoglu/socks5"},
+    # ── zloi-user/hideip.me ───────────────────────────────────────────────────
+    {"url": "https://raw.githubusercontent.com/zloi-user/hideip.me/main/http.txt",              "type": "http",  "name": "zloi-user/http"},
+    {"url": "https://raw.githubusercontent.com/zloi-user/hideip.me/main/https.txt",             "type": "https", "name": "zloi-user/https"},
+    {"url": "https://raw.githubusercontent.com/zloi-user/hideip.me/main/socks4.txt",            "type": "socks4","name": "zloi-user/socks4"},
+    {"url": "https://raw.githubusercontent.com/zloi-user/hideip.me/main/socks5.txt",            "type": "socks5","name": "zloi-user/socks5"},
+    # ── hookzof — dedicated SOCKS5 list ──────────────────────────────────────
+    {"url": "https://raw.githubusercontent.com/hookzof/socks5_list/master/proxy.txt",           "type": "socks5","name": "hookzof/socks5"},
+    # ── clarketm — HTTP classic ───────────────────────────────────────────────
+    {"url": "https://raw.githubusercontent.com/clarketm/proxy-list/master/proxy-list-raw.txt",  "type": "http",  "name": "clarketm/http"},
+    # ── sunny9577 — auto-generated verified list ──────────────────────────────
+    {"url": "https://raw.githubusercontent.com/sunny9577/proxy-scraper/master/generated/http_proxies.txt",   "type": "http",  "name": "sunny9577/http"},
+    {"url": "https://raw.githubusercontent.com/sunny9577/proxy-scraper/master/generated/socks5_proxies.txt", "type": "socks5","name": "sunny9577/socks5"},
+    # ── jetkai — online-verified list ─────────────────────────────────────────
+    {"url": "https://raw.githubusercontent.com/jetkai/proxy-list/main/online-proxies/txt/proxies-http.txt",   "type": "http",  "name": "jetkai/http"},
+    {"url": "https://raw.githubusercontent.com/jetkai/proxy-list/main/online-proxies/txt/proxies-https.txt",  "type": "https", "name": "jetkai/https"},
+    {"url": "https://raw.githubusercontent.com/jetkai/proxy-list/main/online-proxies/txt/proxies-socks4.txt", "type": "socks4","name": "jetkai/socks4"},
+    {"url": "https://raw.githubusercontent.com/jetkai/proxy-list/main/online-proxies/txt/proxies-socks5.txt", "type": "socks5","name": "jetkai/socks5"},
 ]
 
 # ── Web proxy sources (25 sites) ─────────────────────────────────────────────
@@ -702,11 +740,11 @@ TEST_WORKERS     = 50           # [FIX] 50 — shared hosting; avoid overloading
 MIN_GOOD_PROXIES = 10
 MAX_FAILS        = 3
 REFRESH_INTERVAL = 60 * 60     # 60 minutes
-MAX_POOL_SIZE    = 2000         # hard cap on total pool size (all protocols combined)
+MAX_POOL_SIZE    = 2500  # hard cap — 600×4 types = 2400, fits under this
 # Select the top-N proxies (by score) per protocol — each type gets an equal allocation.
 # Total pool = number of protocol types × PER_TYPE_LIMIT (capped at MAX_POOL_SIZE).
 # Increase this value as more proxy sources are added.
-PER_TYPE_LIMIT   = 500
+PER_TYPE_LIMIT   = 600  # increased: more sources → bigger pool per protocol
 # [FIX] Absolute path — relative path menyebabkan proxy_manager buka
 # DB path is separate from database.py to avoid CWD conflicts in cPanel/Passenger
 _HERE            = os.path.dirname(os.path.abspath(__file__))
@@ -790,10 +828,31 @@ class _ProxyEntry:
 
     @property
     def score(self) -> float:
+        """
+        Improved scoring formula v2:
+
+          base      = win_rate × 100           (reliability, 0–100)
+          lat_pen   = log10(latency) × 15      (logarithmic latency penalty — 100ms→30, 1000ms→45, 2000ms→49)
+          conf_bon  = min(tests, 20) × 0.5     (confidence bonus — rewards proxies with proven track record, max +10)
+          score     = base - lat_pen + conf_bon
+
+        vs old formula (win_rate*100 - latency*0.1):
+          Old: 100ms → score 90, 2000ms → score -100 (too extreme)
+          New: 100ms → score 72, 2000ms → score 57   (more realistic spread)
+
+        A proxy with 10 wins, 0 fails, 500ms latency:
+          Old: 100 - 50 = 50
+          New: 100 - 40.5 + 5 = 64.5 (correctly rewarded for reliability)
+        """
+        import math
         if self.fails >= MAX_FAILS:
-            return -1
-        win_rate = self.wins / max(self.wins + self.fails, 1)
-        return win_rate * 100 - self.latency * 0.1
+            return -1.0
+        total    = self.wins + self.fails
+        win_rate = self.wins / max(total, 1)
+        base     = win_rate * 100
+        lat_pen  = math.log10(max(self.latency, 10)) * 15
+        conf_bon = min(total, 20) * 0.5
+        return round(base - lat_pen + conf_bon, 2)
 
     def as_requests_dict(self) -> dict:
         """
@@ -1204,7 +1263,7 @@ class ProxyManager:
             return len(self._pool)
         try:
             self._refreshing = True
-            logger.info("[proxy] refresh() started: fetching all sources...")
+            logger.info(f"[proxy] refresh() started: {len(GITHUB_SOURCES)} GitHub + {len(WEB_SOURCES)} web sources")
             raw  = self._fetch_all(verbose)
             logger.info(f"[proxy] refresh(): {len(raw):,} raw proxies fetched, starting tests...")
             if verbose:
@@ -1248,8 +1307,14 @@ class ProxyManager:
         Return the best available proxy from the pool.
         prefer_type: 'http' | 'https' | 'socks5' | 'socks4' | 'any'
         Returns: dict for the requests proxies parameter, or None (direct connection).
+
+        Uses recency-aware weighted selection:
+        - Base weight = score (reliability + latency)
+        - Proxies used in the last 10 seconds get 70% weight reduction
+          so load is spread across the pool, not hammered on one proxy.
         """
         self._maybe_refresh_bg()
+        now = time.time()
         with self._lock:
             pool = [p for p in self._pool if p.fails < MAX_FAILS]
             if prefer_type != "any":
@@ -1258,9 +1323,16 @@ class ProxyManager:
                     pool = typed
         if not pool:
             return None
-        weights = [max(p.score, 0.1) for p in pool]
+
+        def _weight(p: "_ProxyEntry") -> float:
+            base = max(p.score, 0.1)
+            if (now - p.last_used) < 10:
+                base *= 0.3  # cooldown: used < 10s ago → 70% weight penalty
+            return base
+
+        weights = [_weight(p) for p in pool]
         entry   = random.choices(pool, weights=weights, k=1)[0]
-        entry.last_used = time.time()
+        entry.last_used = now
         return entry.as_requests_dict()
 
     def mark_bad(self, proxy_url: str):
@@ -1481,7 +1553,11 @@ class ProxyManager:
         def _fetch_one(src: dict) -> list:
             result = []
             try:
-                r = requests.get(src["url"], timeout=FETCH_TIMEOUT)
+                r = requests.get(src["url"], headers=_WS_HEADERS, timeout=FETCH_TIMEOUT)
+                # Retry once — GitHub raw occasionally returns 429/503 transiently
+                if r.status_code != 200:
+                    time.sleep(2)
+                    r = requests.get(src["url"], headers=_WS_HEADERS, timeout=FETCH_TIMEOUT)
                 if r.status_code != 200:
                     return result
                 ptype = src["type"]
@@ -1525,7 +1601,7 @@ class ProxyManager:
                 entries.extend(f.result())
 
         if verbose:
-            print(f"  [github] Total from GitHub: {len(entries)} proxies")
+            print(f"  [github] Total from GitHub: {len(entries)} proxies ({len(GITHUB_SOURCES)} sources)")
 
         # ── 2. Web scraping sources (25 sites) ───────────────────────────────
         if _BS_AVAILABLE:
